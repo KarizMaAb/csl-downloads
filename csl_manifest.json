@@ -10,11 +10,6 @@
       "address": "169.197.85.197:5642"
     },
     {
-      "id": "s2",
-      "name": "Competitive Sniping League 2",
-      "address": "209.222.101.211:5639"
-    },
-    {
       "id": "s3",
       "name": "Competitive Sniping League 3",
       "address": "162.216.112.162:5619"
@@ -22,8 +17,8 @@
   ],
   "_servers_help": "Every CSL server the launcher lists (JOIN button each, all added to IW4x Favorites). 'server' below is kept for older launchers and is the pre-selected pick until a player chooses one.",
   "server": {
-    "name": "Competitive Sniping League 2",
-    "address": "209.222.101.211:5639"
+    "name": "Competitive Sniping League",
+    "address": "169.197.85.197:5642"
   },
   "theme": "default",
   "_theme_help": "Launcher colors: default | winter | halloween | summer | season_launch | playoffs, or {\"id\": \"winter\", \"accent\": \"#8FD8FF\", \"accent2\": \"#4FA9D8\", \"banner\": \"WINTER CUP SIGN-UPS OPEN\"}. theme_schedule switches it by date (YYYY-MM-DD, first match wins). See LAUNCHER_SETUP.md.",
