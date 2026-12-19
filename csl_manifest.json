@@ -1,0 +1,632 @@
+{
+  "manifest_version": 1,
+  "name": "CSL Pro Arena",
+  "base_url": "https://github.com/KarizMaAb/csl-downloads/releases/latest/download/",
+  "_base_url_help": "Empty = paths are relative to this file (works straight out of the zip). Hosting online? Set e.g. https://github.com/<you>/csl-content/releases/download/v144/ and keep each url a plain file name.",
+  "servers": [
+    {
+      "id": "s1",
+      "name": "Competitive Sniping League",
+      "address": "169.197.85.197:5642"
+    },
+    {
+      "id": "s2",
+      "name": "Competitive Sniping League 2",
+      "address": "209.222.101.211:5639"
+    },
+    {
+      "id": "s3",
+      "name": "Competitive Sniping League 3",
+      "address": "162.216.112.162:5619"
+    }
+  ],
+  "_servers_help": "Every CSL server the launcher lists (JOIN button each, all added to IW4x Favorites). 'server' below is kept for older launchers and is the pre-selected pick until a player chooses one.",
+  "server": {
+    "name": "Competitive Sniping League 2",
+    "address": "209.222.101.211:5639"
+  },
+  "theme": "default",
+  "_theme_help": "Launcher colors: default | winter | halloween | summer | season_launch | playoffs, or {\"id\": \"winter\", \"accent\": \"#8FD8FF\", \"accent2\": \"#4FA9D8\", \"banner\": \"WINTER CUP SIGN-UPS OPEN\"}. theme_schedule switches it by date (YYYY-MM-DD, first match wins). See LAUNCHER_SETUP.md.",
+  "theme_schedule": [],
+  "status_url": "https://csl-discord-bot-production-d418.up.railway.app",
+  "status_poll_seconds": 45,
+  "_status_help": "Your CSL bot's address (https://<Railway domain>). The launcher reads its /api/launcher/status, /online and /rewards endpoints (GET only) for the queue, online friends, bot news + events, season theme, Twitch streams and locker rewards. Empty = those panels stay hidden. Polled every 30-60 s (backs off when offline).",
+  "join_url_template": "",
+  "_join_url_help": "Invite link per server. Empty = <status_url host>/join/{address} (the CSL bot's join page). {address} = ip:port.",
+  "invite_post_url": "https://csl-discord-bot-production-d418.up.railway.app/launcher/invite",
+  "_invite_post_help": "CSL bot endpoint that DMs an invite to the friend named in \"to\" (their in-game name). Never put a Discord secret in this file.",
+  "unlocks_url": "",
+  "_unlocks_help": "Leave empty: with status_url set the LOCKER uses the bot's /api/launcher/rewards?name={name}. Only for a full per-player unlocks source elsewhere.",
+  "news_url": "https://raw.githubusercontent.com/KarizMaAb/csl-downloads/main/news.json",
+  "_news_help": "Hosted news JSON. Edit news.json in the repo (see NEWS_HOWTO.md). Checked every 10 min. \"news\" below stays empty so items are not shown twice.",
+  "news": [],
+  "_news_format": "Each item: {\"type\": \"cup|event|season|winner|news\", \"title\", \"body\", \"date\": \"YYYY-MM-DD\", \"end\", \"button\", \"url\", \"winner\", \"prize\"}. Version numbers are stripped from titles automatically.",
+  "packs": [
+    {
+      "id": "csl_mod",
+      "name": "CSL Pro Arena Mod",
+      "icon": "mod",
+      "required": true,
+      "description": "Main menu, hub, armory, theater, draft, friends, stats & party modes + custom sniper models + performance cfgs",
+      "files": [
+        {
+          "path": "mods/csl_pro_arena/mod.ff",
+          "url": "mod.ff",
+          "sha256": "89c244c6233c6b736ea45435fcf329775929d6548f26712cc23b4a3d531879bb",
+          "size": 16544352,
+          "local": "../mods/csl_pro_arena/mod.ff"
+        },
+        {
+          "path": "mods/csl_pro_arena/iw_csl_arena.iwd",
+          "url": "iw_csl_arena.iwd",
+          "sha256": "aeabb8862829e591f80d533b94637013efd8c0c9641e0c523582bf7cae3431b5",
+          "size": 13292391,
+          "local": "../mods/csl_pro_arena/iw_csl_arena.iwd"
+        },
+        {
+          "path": "mods/csl_pro_arena/csl_theater_binds.cfg",
+          "url": "csl_theater_binds.cfg",
+          "sha256": "816d4e4d900debfd677999f2812a0561b5d61b75b61ec372d9f1625125303a2c",
+          "size": 1717,
+          "local": "../mods/csl_pro_arena/csl_theater_binds.cfg"
+        },
+        {
+          "path": "mods/csl_pro_arena/csl_comp_defaults.cfg",
+          "url": "csl_comp_defaults.cfg",
+          "sha256": "99d50b1b93f9ab8f99cd502676ac1b53dc1374365a1f0790667e0d709c349119",
+          "size": 1395,
+          "local": "../mods/csl_pro_arena/csl_comp_defaults.cfg"
+        },
+        {
+          "path": "mods/csl_pro_arena/csl_highfps.cfg",
+          "url": "csl_highfps.cfg",
+          "sha256": "de864ba60df0076987687e1e9725b66c499d12f835fe6783754930abe1c237a3",
+          "size": 2068,
+          "local": "../mods/csl_pro_arena/csl_highfps.cfg"
+        },
+        {
+          "url": "csl_keys_restore.cfg",
+          "local": "../mods/csl_pro_arena/csl_keys_restore.cfg",
+          "path": "mods/csl_pro_arena/csl_keys_restore.cfg",
+          "sha256": "5720085788591fe1445843b3b4a93cc6629f3feb3eb75871c304c915e4d66d05",
+          "size": 450
+        }
+      ]
+    },
+    {
+      "id": "custom_maps",
+      "name": "CSL Custom Maps",
+      "icon": "maps",
+      "required": false,
+      "default_enabled": true,
+      "description": "44 CSL custom maps + BO1 bot waypoints -> usermaps/ & userraw/ (8.5 GB total)",
+      "files": [
+        {
+          "label": "Array",
+          "map": "mp_array",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_array.zip",
+          "sha256": "78db4676e6c7e616a06de4d7863ddff953213222d1bffee88254f893e2a190a8",
+          "size": 266789912,
+          "check": [
+            "usermaps/mp_array/mp_array.ff"
+          ]
+        },
+        {
+          "label": "Bakaara",
+          "map": "mp_bakaara",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_bakaara.zip",
+          "sha256": "b411c2adc97c65ebe121c88648ef9924099a1ccdb51772f30cf5733cc6d7b65e",
+          "size": 96203073,
+          "check": [
+            "usermaps/mp_bakaara/mp_bakaara.ff"
+          ]
+        },
+        {
+          "label": "Berlin Wall",
+          "map": "mp_berlinwall2",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_berlinwall2.zip",
+          "sha256": "665d483a3383dc700ebf0e53835fae11213b3dc8f39588bfa380f61d747fbaec",
+          "size": 287448475,
+          "check": [
+            "usermaps/mp_berlinwall2/mp_berlinwall2.ff"
+          ]
+        },
+        {
+          "label": "Bounce",
+          "map": "mp_dr_bounce",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_dr_bounce.zip",
+          "sha256": "e584f49321eb913d7642072f7bb89bdf4731a23eb01fa61202748d1024d6fce7",
+          "size": 15345551,
+          "check": [
+            "usermaps/mp_dr_bounce/mp_dr_bounce.ff"
+          ]
+        },
+        {
+          "label": "Carrier",
+          "map": "mp_bo2carrier",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_bo2carrier.zip",
+          "sha256": "6f8360e883339f48dfd10fddc90258a25d5db6088455d0e645bd22aa31bbc91c",
+          "size": 66050028,
+          "check": [
+            "usermaps/mp_bo2carrier/mp_bo2carrier.ff"
+          ]
+        },
+        {
+          "label": "Castle",
+          "map": "mp_waw_castle",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_waw_castle.zip",
+          "sha256": "40bb192ea8019ee8c47e4e52a0418ebbb6e6f5e6b411797c60c0ec1d1efec943",
+          "size": 64521913,
+          "check": [
+            "usermaps/mp_waw_castle/mp_waw_castle.ff"
+          ]
+        },
+        {
+          "label": "Convoy",
+          "map": "mp_gridlock",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_gridlock.zip",
+          "sha256": "7daa68cbef05899e20278ddbf8591593cb59dc1d2a6cd4ad0296c136b9dc419e",
+          "size": 392343363,
+          "check": [
+            "usermaps/mp_gridlock/mp_gridlock.ff"
+          ]
+        },
+        {
+          "label": "Cracked",
+          "map": "mp_cracked",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_cracked.zip",
+          "sha256": "9d5722688cd6ff62e1aa6212dd02993f94c35cfce416142af7cc2c9e0f2f6ed6",
+          "size": 210653236,
+          "check": [
+            "usermaps/mp_cracked/mp_cracked.ff"
+          ]
+        },
+        {
+          "label": "Creek",
+          "map": "mp_creek",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_creek.zip",
+          "sha256": "a15f9c7164c48a13d7a13ef61e9bd3e5c9dffb941074d6b3ef0398d4a13f1dc7",
+          "size": 77759772,
+          "check": [
+            "usermaps/mp_creek/mp_creek.ff"
+          ]
+        },
+        {
+          "label": "Crisis",
+          "map": "mp_crisis",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_crisis.zip",
+          "sha256": "8141939f3ccc642bc789fae8a99de5eac9aa67c4e4deb92137413714ea5b9ae7",
+          "size": 276013836,
+          "check": [
+            "usermaps/mp_crisis/mp_crisis.ff"
+          ]
+        },
+        {
+          "label": "Discovery",
+          "map": "mp_discovery",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_discovery.zip",
+          "sha256": "57ecab30a0519efb71d63aaea057f7d34026781b4c8490da263a520984a10074",
+          "size": 292734840,
+          "check": [
+            "usermaps/mp_discovery/mp_discovery.ff"
+          ]
+        },
+        {
+          "label": "Drive-In",
+          "map": "mp_drivein",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_drivein.zip",
+          "sha256": "db3179071722bda1eb9e282ec9cdf3eb3195740d475314f182f7cc98f12c1114",
+          "size": 359092560,
+          "check": [
+            "usermaps/mp_drivein/mp_drivein.ff"
+          ]
+        },
+        {
+          "label": "Dust II",
+          "map": "mp_dust2",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_dust2.zip",
+          "sha256": "71909690b987721c6063894802a5662cb486e5993b36086ba3f35200bde79c49",
+          "size": 154608830,
+          "check": [
+            "usermaps/mp_dust2/mp_dust2.ff"
+          ]
+        },
+        {
+          "label": "Firing Range",
+          "map": "mp_firingrange_bo1",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_firingrange_bo1.zip",
+          "sha256": "c46eafc7426e7d9852a4351ad2436e1bb5da93958e2f7fda7dde3b018cd7dda1",
+          "size": 306751308,
+          "check": [
+            "usermaps/mp_firingrange_bo1/mp_firingrange_bo1.ff"
+          ]
+        },
+        {
+          "label": "Frost",
+          "map": "mp_ad_bo2frost",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_ad_bo2frost.zip",
+          "sha256": "d51038d255600d32b8450913764e39241cb3074ff4b7d20562f99ff18b5d3452",
+          "size": 114864426,
+          "check": [
+            "usermaps/mp_ad_bo2frost/mp_ad_bo2frost.ff"
+          ]
+        },
+        {
+          "label": "Grid",
+          "map": "mp_duga",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_duga.zip",
+          "sha256": "013092dae33ab877e32bcecb4c8e8efa4c0967701da585663dc251ab62d7a6ca",
+          "size": 241376479,
+          "check": [
+            "usermaps/mp_duga/mp_duga.ff"
+          ]
+        },
+        {
+          "label": "Hangar 18",
+          "map": "mp_area51",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_area51.zip",
+          "sha256": "2d7f15b4e11ee8b22ff829f0a18d21974c03495f45eb570ddf59c5dfea99aff7",
+          "size": 348048842,
+          "check": [
+            "usermaps/mp_area51/mp_area51.ff"
+          ]
+        },
+        {
+          "label": "Hanoi",
+          "map": "mp_hanoi",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_hanoi.zip",
+          "sha256": "b57388691008b9b12e8c9e8ddf7f1d3d13cf682f3c0daf2dc79571f84e02ae65",
+          "size": 276954316,
+          "check": [
+            "usermaps/mp_hanoi/mp_hanoi.ff"
+          ]
+        },
+        {
+          "label": "Havana",
+          "map": "mp_cairo",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_cairo.zip",
+          "sha256": "7362e49aae8feeb84a4577fd6863b40b66b3b89207a42276b0df9ae74d5bbea9",
+          "size": 260705776,
+          "check": [
+            "usermaps/mp_cairo/mp_cairo.ff"
+          ]
+        },
+        {
+          "label": "Hazard",
+          "map": "mp_golfcourse",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_golfcourse.zip",
+          "sha256": "bdb6a97652a678fac7a57a4987979d4a63106fade660f9324545e8b4050f6dd1",
+          "size": 266467396,
+          "check": [
+            "usermaps/mp_golfcourse/mp_golfcourse.ff"
+          ]
+        },
+        {
+          "label": "Hijacked",
+          "map": "mp_box_hjacked",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_box_hjacked.zip",
+          "sha256": "433fe06560141a0decedd48547da9a5dd8629dd3d137f62d0d86d3757e8596b9",
+          "size": 40425344,
+          "check": [
+            "usermaps/mp_box_hjacked/mp_box_hjacked.ff"
+          ]
+        },
+        {
+          "label": "Hotel",
+          "map": "mp_hotel",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_hotel.zip",
+          "sha256": "cacd21eaae834a43aa75562acf43447bdb923b04ca9def49b9f39a88acfad6da",
+          "size": 275142873,
+          "check": [
+            "usermaps/mp_hotel/mp_hotel.ff"
+          ]
+        },
+        {
+          "label": "Jungle",
+          "map": "mp_havoc",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_havoc.zip",
+          "sha256": "4ac0095ce2b03b140c3149c7b46a995d8602b06ed60e1bc6542a3c5b62bb433e",
+          "size": 264959400,
+          "check": [
+            "usermaps/mp_havoc/mp_havoc.ff"
+          ]
+        },
+        {
+          "label": "Kejland",
+          "map": "mp_kejland",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_kejland.zip",
+          "sha256": "e7c1e6bbf76acda69b29690812873b9020acb74ba15267afcff2c2ddb92d4faf",
+          "size": 143115513,
+          "check": [
+            "usermaps/mp_kejland/mp_kejland.ff"
+          ]
+        },
+        {
+          "label": "Kowloon",
+          "map": "mp_kowloon",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_kowloon.zip",
+          "sha256": "298fdf2507277c791357692986e08e660ded0751e54c79d18e6f55d85855e7cc",
+          "size": 242351799,
+          "check": [
+            "usermaps/mp_kowloon/mp_kowloon.ff"
+          ]
+        },
+        {
+          "label": "Launch",
+          "map": "mp_cosmodrome",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_cosmodrome.zip",
+          "sha256": "ee2004513e210ffa1bdae095dec2dd82322110d088f8752395b068fc6996cd4c",
+          "size": 273557646,
+          "check": [
+            "usermaps/mp_cosmodrome/mp_cosmodrome.ff"
+          ]
+        },
+        {
+          "label": "Monastery",
+          "map": "mp_csgo_monastery",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_csgo_monastery.zip",
+          "sha256": "6bf8887d1855d093dbe77dd8db46a9f608dac0506afd681b9e9e808f6fc8bd48",
+          "size": 87320213,
+          "check": [
+            "usermaps/mp_csgo_monastery/mp_csgo_monastery.ff"
+          ]
+        },
+        {
+          "label": "Nuketown",
+          "map": "mp_nuked_bo1",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_nuked_bo1.zip",
+          "sha256": "bb8beb19544291db32c93c3a08e4b16eddda7c9605a41b0aad14568b5efd71a2",
+          "size": 275985298,
+          "check": [
+            "usermaps/mp_nuked_bo1/mp_nuked_bo1.ff"
+          ]
+        },
+        {
+          "label": "Plaza",
+          "map": "mp_bo2plaza",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_bo2plaza.zip",
+          "sha256": "97954d311ac3be3250837d5bd302e6fab7af2b268e15c3c786d880d29fcc8d04",
+          "size": 102992636,
+          "check": [
+            "usermaps/mp_bo2plaza/mp_bo2plaza.ff"
+          ]
+        },
+        {
+          "label": "Radiation",
+          "map": "mp_radiation",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_radiation.zip",
+          "sha256": "47f6ddea1cd232a462a245a347025e0bd1a292e50c9ae393be855fa1bf110ee6",
+          "size": 251521961,
+          "check": [
+            "usermaps/mp_radiation/mp_radiation.ff"
+          ]
+        },
+        {
+          "label": "Raid",
+          "map": "mp_raid",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_raid.zip",
+          "sha256": "096b8104e8438eceda413ba0da0b546fd70c737f096d297fcaaa9e4d9fec4a94",
+          "size": 339430840,
+          "check": [
+            "usermaps/mp_raid/mp_raid.ff"
+          ]
+        },
+        {
+          "label": "Rasalem",
+          "map": "mp_rasalem",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_rasalem.zip",
+          "sha256": "4de98f99b993543f1fbf04974d9f95f742ca979f0c8f08822665c3fbabaa0185",
+          "size": 221017555,
+          "check": [
+            "usermaps/mp_rasalem/mp_rasalem.ff"
+          ]
+        },
+        {
+          "label": "Rush",
+          "map": "mp_bo2paintball",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_bo2paintball.zip",
+          "sha256": "accd11bbb1bbc44b160b6b7750b798aac9e12c956a0f9671792d3bde58627de7",
+          "size": 45148094,
+          "check": [
+            "usermaps/mp_bo2paintball/mp_bo2paintball.ff"
+          ]
+        },
+        {
+          "label": "Silo",
+          "map": "mp_silo",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_silo.zip",
+          "sha256": "ef2c53ac31bec63c2c5efa04b49f1fdafb8730b2822d12d43fe567e772c31bba",
+          "size": 245003805,
+          "check": [
+            "usermaps/mp_silo/mp_silo.ff"
+          ]
+        },
+        {
+          "label": "Stadium",
+          "map": "mp_stadium",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_stadium.zip",
+          "sha256": "2133bf0ca1547de12ba5576c57d0452d5cc33a6c70160f501ed66c3c395a3915",
+          "size": 248855473,
+          "check": [
+            "usermaps/mp_stadium/mp_stadium.ff"
+          ]
+        },
+        {
+          "label": "Stockpile",
+          "map": "mp_outskirts",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_outskirts.zip",
+          "sha256": "c065a18565f6cf7b10d6118a553841c7c0f98366755e912746458e448b16eac8",
+          "size": 334472192,
+          "check": [
+            "usermaps/mp_outskirts/mp_outskirts.ff"
+          ]
+        },
+        {
+          "label": "Summit (BO1)",
+          "map": "mp_mountain",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_mountain.zip",
+          "sha256": "1f7d542f983cdf6bc70a21a0daa05504d4271f96a5cae4135210f7284b289668",
+          "size": 248343931,
+          "check": [
+            "usermaps/mp_mountain/mp_mountain.ff"
+          ]
+        },
+        {
+          "label": "Summit (Classic)",
+          "map": "mp_summit",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_summit.zip",
+          "sha256": "a69d1eb032f75f9e08908f477699a11b97cc8f27386a7ba34971e54aa85e1fbf",
+          "size": 99501655,
+          "check": [
+            "usermaps/mp_summit/mp_summit.ff"
+          ]
+        },
+        {
+          "label": "Terminal (WTSD1)",
+          "map": "mp_terminal_wtsd1",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_terminal_wtsd1.zip",
+          "sha256": "f4ba7fbafa77acd02e6c1b41a61c34f24cfe34c2b5f11ce2a7d31ee728d44bcf",
+          "size": 85528782,
+          "check": [
+            "usermaps/mp_terminal_wtsd1/mp_terminal_wtsd1.ff"
+          ]
+        },
+        {
+          "label": "Toujane",
+          "map": "mp_toujane_v2",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_toujane_v2.zip",
+          "sha256": "62bf872baa923809149da8284b304d7edbc34447c2988d1ea0d27271e19d8364",
+          "size": 38462664,
+          "check": [
+            "usermaps/mp_toujane_v2/mp_toujane_v2.ff"
+          ]
+        },
+        {
+          "label": "Villa",
+          "map": "mp_villa",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_villa.zip",
+          "sha256": "ee1e18c829c4e992c9c97779c79a5fe63bcb9bd015a479f43125c32a5ee27b61",
+          "size": 225346285,
+          "check": [
+            "usermaps/mp_villa/mp_villa.ff"
+          ]
+        },
+        {
+          "label": "WMD",
+          "map": "mp_russianbase",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_russianbase.zip",
+          "sha256": "c9405002a458f5853ae3aeba88237ea050319c55f0fd9003deb7266fc324dd96",
+          "size": 318710857,
+          "check": [
+            "usermaps/mp_russianbase/mp_russianbase.ff"
+          ]
+        },
+        {
+          "label": "Yemen",
+          "map": "mp_bo2yemen",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_bo2yemen.zip",
+          "sha256": "5027bfa60d81b331d3d9047afde2fcd1f5ee25cefa1d5eb238f283b0cb657057",
+          "size": 70470024,
+          "check": [
+            "usermaps/mp_bo2yemen/mp_bo2yemen.ff"
+          ]
+        },
+        {
+          "label": "Zoo",
+          "map": "mp_zoo",
+          "extract_to": ".",
+          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_zoo.zip",
+          "sha256": "431141f5af13e133611eec5627fa80489e6a8f0b306bd6a7a23b3e50673591ee",
+          "size": 289893978,
+          "check": [
+            "usermaps/mp_zoo/mp_zoo.ff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mw2_dlc",
+      "name": "MW2 DLC Packs",
+      "icon": "dlc",
+      "required": false,
+      "default_enabled": true,
+      "description": "Stimulus + Resurgence: all 10 MW2 DLC maps (20 .ff files) -> zone/dlc/ (690 MB download)",
+      "files": [
+        {
+          "extract_to": "zone/dlc",
+          "url": "https://drive.usercontent.google.com/download?id=11Q1wAalizbElGGhEgkba1gp7ajpaUx9r&export=download&confirm=t",
+          "sha256": "78c89d3d395d4bb897070501c7309adaf21525461378e7df8ea01a26d91b831e",
+          "size": 723035731,
+          "_check_help": "Optional: files REPAIR must find after extracting, e.g. [\"zone/dlc/mp_abandon.ff\"]. Empty = the folder just has to have files.",
+          "check": []
+        }
+      ]
+    },
+    {
+      "id": "csl_snipers",
+      "name": "CSL Snipers & Camos",
+      "icon": "snipers",
+      "required": true,
+      "description": "AX-50, L115A3, M200, MSR, Intervention Iron Sights (csl_snipers.iwd) + 20 CSL camos (iw_csl_snipers.iwd)",
+      "files": [
+        {
+          "path": "mods/csl_pro_arena/iw_csl_snipers.iwd",
+          "url": "iw_csl_snipers.iwd",
+          "sha256": "c114633c2ea3f2534f07833dfac0d1395cd6be229560aee92eb47832372e9128",
+          "size": 2109181,
+          "local": "../mods/csl_pro_arena/iw_csl_snipers.iwd"
+        },
+        {
+          "path": "mods/csl_pro_arena/csl_snipers.iwd",
+          "url": "csl_snipers.iwd",
+          "sha256": "0cf7a34d1ed22d45476eef03b627f31c3e160d50fec75cbdd7ca948153efcf60",
+          "size": 36518224,
+          "local": "../mods/csl_pro_arena/csl_snipers.iwd"
+        }
+      ]
+    }
+  ]
+}
