@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "type": "news",
+      "title": "All 3 CSL servers in the launcher",
+      "body": "Live players and a JOIN button for each - they are also added to your IW4x Favorites."
+    },
+    {
+      "type": "news",
+      "title": "LOCKER preview",
+      "body": "Browse every CSL camo, calling card and emblem with how to earn it."
+    },
+    {
+      "type": "news",
+      "title": "REPAIR & VERIFY",
+      "body": "One button re-checks every CSL file with SHA-256 and fixes missing or broken ones."
+    },
+    {
+      "type": "news",
+      "title": "Join the CSL Discord",
+      "body": "Cups, queue pings and season news.",
+      "button": "JOIN",
+      "url": "https://discord.gg/competitivesniping"
+    }
+  ]
+}
