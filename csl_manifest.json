@@ -613,7 +613,7 @@
       ]
     }
   ],
-  "launcher_version": "1.2.2",
+  "launcher_version": "1.2.3",
   "launcher_url": "https://github.com/KarizMaAb/csl-downloads/releases/latest/download/CSL_Launcher_Setup.exe",
-  "launcher_sha256": "28993d8d2346b837cea151aac25e7d3554a3d15451333bcd4e1e6519a7458d09"
+  "launcher_sha256": "fea194e7634c21824bf877f95fe7395d08e8521eafd738e08745dec0ac80c7fa"
 }
