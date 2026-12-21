@@ -94,7 +94,7 @@
       "icon": "maps",
       "required": false,
       "default_enabled": true,
-      "description": "44 CSL custom maps + BO1 bot waypoints -> usermaps/ & userraw/ (8.5 GB total)",
+      "description": "43 CSL custom maps + BO1 bot waypoints -> usermaps/ & userraw/ (8.5 GB total)",
       "files": [
         {
           "label": "Array",
@@ -127,17 +127,6 @@
           "size": 287448475,
           "check": [
             "usermaps/mp_berlinwall2/mp_berlinwall2.ff"
-          ]
-        },
-        {
-          "label": "Bounce",
-          "map": "mp_dr_bounce",
-          "extract_to": ".",
-          "url": "https://github.com/KarizMaAb/csl-downloads/releases/download/custom-maps-v1/csl_map_mp_dr_bounce.zip",
-          "sha256": "e584f49321eb913d7642072f7bb89bdf4731a23eb01fa61202748d1024d6fce7",
-          "size": 15345551,
-          "check": [
-            "usermaps/mp_dr_bounce/mp_dr_bounce.ff"
           ]
         },
         {
