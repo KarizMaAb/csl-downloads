@@ -47,15 +47,15 @@
         {
           "path": "mods/csl_pro_arena/mod.ff",
           "url": "mod.ff",
-          "sha256": "89c244c6233c6b736ea45435fcf329775929d6548f26712cc23b4a3d531879bb",
-          "size": 16544352,
+          "sha256": "fdad7b1f294bb466c2467f87bf5ac6ebea5f0b8a492404f0f8d4416d37ba6ebb",
+          "size": 16545398,
           "local": "../mods/csl_pro_arena/mod.ff"
         },
         {
           "path": "mods/csl_pro_arena/iw_csl_arena.iwd",
           "url": "iw_csl_arena.iwd",
-          "sha256": "aeabb8862829e591f80d533b94637013efd8c0c9641e0c523582bf7cae3431b5",
-          "size": 13292391,
+          "sha256": "201abb8194f3b266d8be6a97f0f13efdba995e5857f6c106a9863eb7689c0614",
+          "size": 13293164,
           "local": "../mods/csl_pro_arena/iw_csl_arena.iwd"
         },
         {
@@ -623,5 +623,8 @@
         }
       ]
     }
-  ]
+  ],
+  "launcher_version": "1.2.2",
+  "launcher_url": "https://github.com/KarizMaAb/csl-downloads/releases/latest/download/CSL_Launcher_Setup.exe",
+  "launcher_sha256": "28993d8d2346b837cea151aac25e7d3554a3d15451333bcd4e1e6519a7458d09"
 }
